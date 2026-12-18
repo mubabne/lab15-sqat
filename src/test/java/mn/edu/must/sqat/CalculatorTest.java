@@ -71,4 +71,17 @@ class CalculatorTest {
                 () -> calc.divide(numerator, 0));
         assertEquals("0-д хуваах боломжгүй", error.getMessage());
     }
+
+    @ParameterizedTest
+    @CsvSource({"1, 4, 25.0", "0, 7, 0.0", "-1, 4, -25.0",
+        "1, -4, -25.0", "-1, -4, 25.0", "1, 8, 12.5"})
+    void percentOfReturnsPercentage(int a, int b, double expected) {
+        assertEquals(expected, calc.percentOf(a, b), 1.0e-9);
+    }
+
+    @Test
+    void percentOfReturnsZeroForZeroDenominator() {
+        assertEquals(0.0, calc.percentOf(7, 0));
+        assertEquals(0.0, calc.percentOf(0, 0));
+    }
 }
