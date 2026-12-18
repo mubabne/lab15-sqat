@@ -1,9 +1,13 @@
 package mn.edu.must.sqat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class CalculatorTest {
 
@@ -33,7 +37,36 @@ class CalculatorTest {
         assertEquals(-4, calc.subtract(3, 7));
     }
 
-    // TODO (PR #1): multiply, divide-ын тестүүд нэмэх
-    //   - divide(10, 2) == 5
-    //   - divide(x, 0) -> IllegalArgumentException (assertThrows)
+    @ParameterizedTest
+    @CsvSource({
+        "2, 3, 6",
+        "0, 9, 0",
+        "-2, 3, -6",
+        "-2, -3, 6",
+        "2147483647, 1, 2147483647",
+        "-2147483648, 1, -2147483648"
+    })
+    void multiplyReturnsProduct(int a, int b, int expected) {
+        assertEquals(expected, calc.multiply(a, b));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "10, 2, 5",
+        "-7, 2, -3",
+        "7, -2, -3",
+        "-7, -2, 3",
+        "0, 3, 0",
+        "2147483647, 1, 2147483647",
+        "-2147483648, 1, -2147483648"
+    })
+    void divideReturnsTruncatedQuotient(int a, int b, int expected) {
+        assertEquals(expected, calc.divide(a, b));
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {-1, 0, 1})
+    void divideByZeroThrows(int numerator) {
+        assertThrows(IllegalArgumentException.class, () -> calc.divide(numerator, 0));
+    }
 }
