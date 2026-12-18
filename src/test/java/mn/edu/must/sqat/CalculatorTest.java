@@ -67,6 +67,8 @@ class CalculatorTest {
     @ParameterizedTest
     @ValueSource(ints = {-1, 0, 1})
     void divideByZeroThrows(int numerator) {
-        assertThrows(IllegalArgumentException.class, () -> calc.divide(numerator, 0));
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> calc.divide(numerator, 0));
+        assertEquals("0-д хуваах боломжгүй", error.getMessage());
     }
 }
